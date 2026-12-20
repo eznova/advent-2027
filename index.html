@@ -16,6 +16,7 @@ i{position:fixed;pointer-events:none;color:#ffdd97;animation:twinkle 3s alternat
 @keyframes twinkle{to{opacity:.13}}@keyframes drift{from{transform:translateY(-13px)}to{transform:translateY(17px)}}@keyframes swirl{50%{transform:rotate(210deg) scale(1.16)}100%{transform:rotate(360deg)}}
 @media(max-width:550px){#again{display:block;margin:auto}p{font-size:14px}small{letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#save{color:#ffe6bb;font-size:15px;text-underline-offset:4px}#notice{font-size:14px;max-width:400px;margin:6px auto 0}#actions{min-height:110px}#copy:disabled{opacity:.7}
 </style>
 <main><small>✦　НОВОГОДНИЕ ПРЕДСКАЗАНИЯ　✦</small><h1>Когда пробьют куранты</h1>
 <p id="hint">Загадайте желание и коснитесь шара, чтобы заглянуть в 2027 год</p>
@@ -45,7 +46,7 @@ i{position:fixed;pointer-events:none;color:#ffdd97;animation:twinkle 3s alternat
 <path d="M135 418Q250 453 365 418L388 479Q250 519 112 479Z" fill="#241733" stroke="url(#gold)" stroke-width="4"/>
 <path d="M129 424Q250 461 371 424M111 479Q250 519 389 479" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" fill="none"/>
 <text x="250" y="480" text-anchor="middle" letter-spacing="7" font-size="24" fill="#ffe3a8">✦ 2027 ✦</text></svg><span id="veil"><span id="wish" aria-live="polite"></span></span></button>
-<button id="go">✧　Узнать предсказание</button><div id="actions" hidden><button id="copy">Скопировать</button><button id="again">Загадать ещё</button></div>
+<button id="go">✧　Узнать предсказание</button><div id="actions" hidden><button id="copy">Скопировать картинку</button><button id="again">Загадать ещё</button><div><a id="save" download="predskazanie-2027.png" hidden>Скачать PNG</a></div><p role="status" id="notice"></p></div>
 </main><script>
 const wishes=[
 'В один прекрасный понедельник клиент пришлёт все документы с первого раза. И даже подпись окажется на своём месте.',
@@ -67,7 +68,37 @@ const wishes=[
 'Летом вы проведёте такой длинный день у воды, что успеете забыть, какой сегодня день недели.',
 'Вас позовут попробовать что-то впервые. Соглашайтесь — именно эту историю вы будете рассказывать за следующим новогодним столом.',
 'Вы научитесь делать за пять минут то, на что раньше уходил целый час. А освободившееся время очень удачно совпадёт с обедом.',
-'Через год вы найдёте декабрьский список желаний и удивитесь, сколько пунктов можно вычеркнуть. Особенно тот, который казался самым смелым.'
+'Через год вы найдёте декабрьский список желаний и удивитесь, сколько пунктов можно вычеркнуть. Особенно тот, который казался самым смелым.',
+"В январе вам придёт открытка с почерком, который вы узнаете ещё до того, как прочтёте подпись.",
+"В этом году вы попадёте на концерт, где весь зал будет петь вашу любимую песню. И вы, конечно, громче всех.",
+"Однажды утром вас разбудит запах свежей выпечки. Самое приятное — вставать пораньше и готовить пришлось кому-то другому.",
+"В рабочем чате появится фотография с подписью «Вот так встреча!». На ней будете вы и коллега в тысяче километров от офиса.",
+"В этом году у вас дома появится вещь, о которой вы мечтали ещё в детстве. И да, играть с ней можно сразу.",
+"Наступит день, когда вы решитесь показать кому-то то, что до сих пор делали только для себя. И услышите «А можно мне тоже?».",
+"Ваша следующая большая любовь окажется маленькой пекарней в пяти минутах от дома.",
+"На одной из встреч вы предложите смелую идею. Первым скажет «Я с тобой!» человек, от которого вы совсем этого не ожидали.",
+"В мае вы загадаете желание на сирени. А в августе задумаетесь, не загадать ли в следующий раз что-нибудь покрупнее.",
+"Вас ждёт ночь за городом, когда звёзд будет столько, что вы наконец разглядите ещё что-нибудь, кроме Большой Медведицы.",
+"В этом году у вас появится любимая чашка. На ней будет шутка, понятная только вашей команде.",
+"Вы случайно найдёте старую фотографию и решите повторить её спустя годы. Собрать всех в том же месте окажется удивительно легко.",
+"Однажды вы откроете календарь на пятницу и увидите целый свободный день. Заявление на отпуск вы очень вовремя написали ещё весной.",
+"К осени вы освоите блюдо, ради которого друзья начнут напрашиваться к вам в гости. Рецепт сразу запишите в двух экземплярах.",
+"Вы успеете на тот самый поезд. И даже останется время купить в дорогу чай и что-нибудь к чаю.",
+"У вас появится напарник для прогулок. Вдвоём вы исходите полгорода и решите, что пора замахнуться на соседний.",
+"В этом году вы получите сообщение из двух слов, которое будете перечитывать с улыбкой. «Всё согласовано».",
+"В одном из путешествий вы отправите себе открытку. Она придёт как раз в тот день, когда особенно захочется обратно.",
+"Летом вас ждёт завтрак на свежем воздухе, целая миска спелой клубники и разговор до самого обеда.",
+"Вас ждёт долгожданная премьера. На экране появится последняя серия, а рядом на диване — тот, с кем вы смотрели первую.",
+"Однажды кто-то перешлёт вам вашу же инструкцию со словами «Вот тут человек очень понятно объяснил».",
+"В первый по-настоящему тёплый вечер года вы выйдете за хлебом, а вернётесь с цветами, мороженым и планами на всё лето.",
+"В этом году вы вернётесь к увлечению, которое когда-то забросили. Окажется, руки всё помнят.",
+"В вашей команде появится новичок. Через пару месяцев будет трудно вспомнить, как вы вообще обходились без его шуток.",
+"Вам попадётся книга, из-за которой вы проедете свою остановку. На обратном пути успеете прочитать ещё одну главу.",
+"Этим летом вы встретите рассвет в очень хорошей компании. Спор о том, кто первым предложил не ложиться, останется открытым.",
+"Всё начнётся с фразы «Я буквально на пять минут». Через три часа вы всё ещё будете сидеть на кухне и смеяться до слёз.",
+"Один из ваших самых обычных рабочих дней станет для кого-то поводом сказать дома «Представляешь, как мне повезло с коллегой!».",
+"В следующем декабре на вашей ёлке появится новая игрушка. Стоит на неё взглянуть, и вы вспомните целое путешествие.",
+"Под бой курантов через год вы поймаете себя на мысли, что сейчас сидите именно там и именно с теми, о ком мечтали сегодня."
 ];
 
 const el=s=>document.querySelector(s),orb=el('#orb'),copy=el('#copy'),hint=el('#hint'),go=el('#go'),actions=el('#actions'),wish=el('#wish');
@@ -78,9 +109,87 @@ if(orb.classList.contains('open')){reset();return}
 busy=true;orb.className='busy';hint.textContent='Тише… Сейчас пробьёт полночь';go.textContent='✦　✦　✦';
 if(!deck.length)deck=[...wishes];
 const next=deck.splice(Math.floor(Math.random()*deck.length),1)[0];
-setTimeout(()=>{orb.className='open';hint.textContent='Ваше предсказание на 2027 год';wish.textContent=next;orb.setAttribute('aria-label',next);go.hidden=true;actions.hidden=false;busy=false;copy.focus({preventScroll:true})},matchMedia('(prefers-reduced-motion: reduce)').matches?20:1850)}
-function reset(){orb.className='';orb.setAttribute('aria-label','Узнать предсказание');hint.textContent='Загадайте желание и коснитесь шара, чтобы заглянуть в 2027 год';wish.textContent='';actions.hidden=true;go.hidden=false;go.textContent='✧　Узнать предсказание';copy.textContent='Скопировать';orb.focus({preventScroll:true})}
+setTimeout(()=>{orb.className='open';hint.textContent='Ваше предсказание на 2027 год';wish.textContent=next;prepareCard(next);orb.setAttribute('aria-label',next);go.hidden=true;actions.hidden=false;busy=false;copy.focus({preventScroll:true})},matchMedia('(prefers-reduced-motion: reduce)').matches?20:1850)}
+function reset(){orb.className='';orb.setAttribute('aria-label','Узнать предсказание');hint.textContent='Загадайте желание и коснитесь шара, чтобы заглянуть в 2027 год';wish.textContent='';actions.hidden=true;go.hidden=false;go.textContent='✧　Узнать предсказание';clearCard();copy.textContent='Скопировать картинку';orb.focus({preventScroll:true})}
 orb.onclick=go.onclick=reveal;el('#again').onclick=reset;
-copy.onclick=async()=>{try{await navigator.clipboard.writeText('Моё предсказание на 2027 год ✨ '+wish.textContent);copy.textContent='Скопировано ✓'}catch{const r=document.createRange();r.selectNodeContents(wish);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Текст выделен'}};
+const save=el('#save'),notice=el('#notice');
+let imageReady,objectURL,version=0;
+function clearCard(){
+ version++;
+ if(objectURL) URL.revokeObjectURL(objectURL);
+ objectURL=null; imageReady=null;
+ save.removeAttribute('href'); save.hidden=true;
+ copy.disabled=false; notice.textContent='';
+}
+async function renderCard(text){
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=1080;
+ const ctx=canvas.getContext('2d');
+ const bg=ctx.createRadialGradient(540,390,5,540,390,805);
+ bg.addColorStop(0,'#714477');bg.addColorStop(.52,'#27204b');bg.addColorStop(1,'#090a22');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
+ ctx.strokeStyle='#c69c6a';ctx.lineWidth=2;ctx.strokeRect(28,28,1024,1024);
+ ctx.strokeStyle='#89648a';ctx.lineWidth=1;ctx.strokeRect(36,36,1008,1008);
+ ctx.fillStyle='#ffde9a';
+ for(let i=1;i<=180;i++){
+  const x=58+(i*137)%964,y=57+(i*i*73+i*19)%946;
+  if(y>565&&x>85&&x<995)continue;
+  if(y<106&&x>200&&x<880)continue;
+  ctx.globalAlpha=.35+(i%6)*.1;
+  ctx.beginPath();ctx.arc(x,y,1+i%3*.55,0,Math.PI*2);ctx.fill();
+  if(i%9===0){ctx.fillRect(x-9,y-1,18,2);ctx.fillRect(x-1,y-12,2,24)}
+ }
+ ctx.globalAlpha=1;
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='bold 27px Georgia, serif';
+ ctx.fillText('М О Ё   П Р Е Д С К А З А Н И Е',540,83);
+ const svg=orb.querySelector('svg').cloneNode(true);
+ svg.setAttribute('width','1000');svg.setAttribute('height','1040');
+ svg.setAttribute('font-family','Georgia, serif');
+ const img=new Image();
+ const loaded=new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail});
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+ await loaded;
+ ctx.drawImage(img,290,105,500,520);
+ ctx.strokeStyle='#e7bb83';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(348,643);ctx.lineTo(507,643);ctx.moveTo(573,643);ctx.lineTo(732,643);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(540,627);ctx.lineTo(544,639);ctx.lineTo(557,643);ctx.lineTo(544,647);ctx.lineTo(540,659);ctx.lineTo(536,647);ctx.lineTo(523,643);ctx.lineTo(536,639);ctx.fill();
+ const words=text.trim().replace(/(^|\s)([а-яё]{1,2}) (?=\S)/giu,'$1$2\u00a0').split(/ +/);
+ let lines,step;
+ for(let size=54;size>=24;size--){
+  ctx.font=size+'px Georgia, serif';step=size*1.22;
+  lines=[''];
+  for(const word of words){
+   const line=(lines[lines.length-1]+' '+word).trim();
+   if(ctx.measureText(line).width>874)lines.push(word);
+   else lines[lines.length-1]=line;
+  }
+  if(lines.length*step<=325)break;
+ }
+ ctx.fillStyle='#fff4db';
+ lines.forEach((line,i)=>ctx.fillText(line,540,843+(i-(lines.length-1)/2)*step));
+ return new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(),'image/png'));
+}
+function prepareCard(text){
+ clearCard();
+ const id=version;
+ imageReady=renderCard(text).then(blob=>{
+  if(version===id){objectURL=URL.createObjectURL(blob);save.href=objectURL;save.hidden=false}
+  return blob;
+ }).catch(()=>{if(id===version){copy.disabled=true;notice.textContent='Не удалось создать открытку. Попробуйте обновить страницу.'}return null});
+}
+copy.onclick=async()=>{
+ if(!imageReady||copy.disabled)return;
+ const id=version;
+ copy.disabled=true;
+ try{
+  if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error();
+  await navigator.clipboard.write([new ClipboardItem({'image/png':imageReady})]);
+  if(id===version){copy.textContent='Картинка скопирована ✓';notice.textContent='Теперь её можно вставить в чат.'}
+ }catch{
+  const blob=await imageReady;
+  if(id===version&&blob)notice.textContent='Браузер не разрешил копирование. Нажмите «Скачать PNG» и прикрепите открытку к сообщению.';
+ }finally{if(id===version&&objectURL)copy.disabled=false}
+};
 for(let i=0;i<165;i++){const star=document.createElement('i');star.setAttribute('aria-hidden','true');star.textContent=i%7?'·':'✦';star.style.cssText='left:'+(i*37%99)+'%;top:'+((i*71+i*i*3)%97)+'%;animation-delay:-'+i%6+'s;font-size:'+(i%11+7)+'px';document.body.append(star)}
 </script></html>
