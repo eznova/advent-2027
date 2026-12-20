@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Новогодние предсказания · 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefd6;text-align:center;background:radial-gradient(ellipse at 50% 30%,#154e49,#062c30 74%);min-height:100vh;font:16px/1.45 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:32px 16px 42px}small{color:#f5ce92;letter-spacing:3px;font-size:12px;font-weight:650}h1,h2{font:normal clamp(35px,6.6vw,67px)/1.04 Georgia,serif;margin:16px auto;letter-spacing:-.035em}h1 em{color:#ffd69c}p{margin:10px auto 18px;text-wrap:balance}section{display:grid;grid-template-columns:repeat(5,1fr);max-width:600px;margin:0 auto 24px;row-gap:2px}
+button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;transition:transform .2s}button:focus-visible{outline:3px solid #ffc978;outline-offset:3px}button:hover{transform:translateY(-3px)}
+section button{position:relative;width:72%;aspect-ratio:1;margin:30px auto 0;border-radius:50%;font:clamp(20px,4vw,36px) Georgia,serif;color:#fff4d9;background:radial-gradient(ellipse at 27% 18%,#ffffff55,transparent 24%),radial-gradient(circle at 44% 34%,var(--a),var(--b) 80%);box-shadow:inset 0 0 0 1px #ffffff38,inset 0 -7px 12px #0002,0 6px 9px #0002}
+section button:before{content:'';position:absolute;bottom:99%;left:40%;width:20%;height:13%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#af773b,#ffe4a0,#bc8740)}
+section button:after{content:'';position:absolute;bottom:111%;left:49%;width:1px;height:16px;background:#d8b576}
+section button:nth-child(even){top:9px}
+section button span{position:absolute;font-size:.33em;right:13%;top:19%;opacity:.85}
+.pill{display:inline-block;background:#ffddaa;color:#163b39;border-radius:50px;padding:13px 27px;font-weight:650;margin-top:12px}
+dialog{background:#fff5e3;color:#123e3c;border:none;border-radius:26px;padding:44px 26px 30px;width:min(92vw,460px);box-shadow:0 12px 90px #0004}
+dialog::backdrop{background:#001e21cc;backdrop-filter:blur(6px)}dialog small{color:#923e30}dialog p{font:26px/1.25 Georgia,serif;margin:28px auto}dialog .pill{background:#114b45;color:white}#close{position:absolute;right:10px;top:6px;font-size:28px}#again{display:block;margin:16px auto 0;text-decoration:underline;text-underline-offset:4px}
+i{position:fixed;pointer-events:none;color:#ffe0a6;z-index:-1}
+@media(max-width:540px){section{grid-template-columns:repeat(4,1fr)}main{padding-top:22px}section button{margin-top:24px;width:min(73%,68px)}p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main><small>✦　 ДЕКАБРЬ 2026　 ✦</small><h1>Что вас ждёт<br><em>в 2027 году?</em></h1>
+<p>Выберите ёлочный шар и откройте своё предсказание.</p>
+<section aria-label="Ёлочные шары"></section>
+<button class="pill" id="random">✦　Мне повезёт</button></main>
+<dialog aria-labelledby="label" aria-describedby="wish"><button id="close" aria-label="Закрыть">×</button><small id="label"></small><p id="wish"></p><button class="pill" id="copy">Скопировать предсказание</button><button id="again">Выбрать другой шар</button></dialog>
+<script>
+const wishes=[
+'В один прекрасный понедельник клиент пришлёт все документы с первого раза. И даже подпись окажется на своём месте.',
+'В вашей галерее появится целая серия фотографий из города, который вы пока видели только на открытках.',
+'Кто-то из коллег напишет «А давайте встретимся?». На этот раз вместо ссылки на созвон в чате появится адрес кафе.',
+'Весной вы найдёте занятие, ради которого захочется вставать пораньше даже в субботу. Да, вы всё правильно прочитали.',
+'Вашу фразу подхватит вся команда. К лету у неё появится собственный стикер.',
+'Вы купите билеты в долгожданное путешествие. Самым сложным решением останется выбор места у окна или у прохода.',
+'Однажды на вопрос «Кто знает, как это сделать?» сразу несколько коллег назовут вас. И вы с улыбкой вспомните, как сами задавали этот вопрос.',
+'Зимой найдётся пара идеальных выходных. За окном будет идти снег, на кухне — печься пирог, а в календаре не будет ровным счётом ничего.',
+'Ваше «Есть одна идея…» превратится в маленькое изменение, которое сэкономит всей команде уйму времени.',
+'В этом году вы наконец увидите вживую человека, чей голос безошибочно узнаёте по одному «Всем привет!».',
+'Вас ждёт поездка, в которой самый красивый вид откроется после случайного поворота не туда.',
+'В один из самых загруженных дней отменятся сразу две встречи. И кофе вы выпьете горячим.',
+'Число 13 принесёт удачу. Для начала загляните в карман куртки, которую давно не надевали.',
+'Одно старое «надо бы как-нибудь собраться» обретёт дату, время и большой стол у окна.',
+'К концу года у вас появится новая традиция. Начнётся всё с того, что однажды в пятницу вы решите пойти домой другой дорогой.',
+'Самая запутанная заявка года закончится письмом, которое захочется сохранить в папку «Перечитать в трудный день».',
+'Летом вы проведёте такой длинный день у воды, что успеете забыть, какой сегодня день недели.',
+'Вас позовут попробовать что-то впервые. Соглашайтесь — именно эту историю вы будете рассказывать за следующим новогодним столом.',
+'Вы научитесь делать за пять минут то, на что раньше уходил целый час. А освободившееся время очень удачно совпадёт с обедом.',
+'Через год вы найдёте декабрьский список желаний и удивитесь, сколько пунктов уже можно вычеркнуть. Особенно тот, который казался самым смелым.'
+];
+const el=s=>document.querySelector(s), box=el('dialog'),copy=el('#copy');
+const colors=[['#df6255','#922633'],['#30978b','#105554'],['#c58a38','#94501b'],['#497ea0','#193d5e']];
+function show(i){el('#label').textContent='✦  ШАР № '+(i+1)+'  ✦';el('#wish').textContent=wishes[i];copy.textContent='Скопировать предсказание';box.showModal()}
+wishes.forEach((v,i)=>{const b=document.createElement('button'),c=colors[[0,2,1,0,3,1,3,0,2,1,2,0,1,3,0,3,1,2,0,1][i]];b.style.cssText='--a:'+c[0]+';--b:'+c[1];b.innerHTML=(i+1)+'<span aria-hidden="true">✦</span>';b.setAttribute('aria-label','Шар '+(i+1));b.onclick=()=>show(i);el('section').append(b)});
+el('#random').onclick=()=>show(Math.floor(Math.random()*20));el('#close').onclick=el('#again').onclick=()=>box.close();
+copy.onclick=async()=>{try{await navigator.clipboard.writeText('Моё предсказание на 2027 год ✨ '+el('#wish').textContent);copy.textContent='Скопировано ✓'}catch{const r=document.createRange();r.selectNodeContents(el('#wish'));const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Скопируйте выделенный текст'}};
+for(let i=0;i<96;i++){const star=document.createElement('i');star.setAttribute('aria-hidden','true');star.textContent=i%6?'·':'✦';star.style.cssText='left:'+(i*37%99)+'%;top:'+(i*i*17%97)+'%;opacity:'+(i%5+1)*.12+';font-size:'+(i%9+7)+'px';document.body.append(star)}
+</script></html>
